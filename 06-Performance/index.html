@@ -1,0 +1,1418 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../05-Web-Security/">
+      
+      
+        <link rel="next" href="../07-Web-Applications/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Web Server Performance - Web Server Management</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#web-server-performance" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Web Server Management" class="md-header__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Web Server Management
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Web Server Performance
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Web Server Management" class="md-nav__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Web Server Management
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-HTTP-Protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-Web-Servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Web Server Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-Dynamic-Sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Web Sites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain Name System (DNS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-Web-Security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Server Performance
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Server Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#static-web-sites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Web Sites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handling-muliple-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling Muliple Requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apache-specifics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache Specifics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apache Specifics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#htaccess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .htaccess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prefork-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefork MPM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prefork MPM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#event-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event MPM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worker-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker MPM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chunked-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chunked Encoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-on-apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2 on Apache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-on-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2 on nginx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servers-supporting-http3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servers Supporting HTTP/3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cookie-based-sessions-vs-jwt-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookie Based Sessions vs JWT Sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-performance-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Performance Improvements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Database Performance Improvements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Replication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Clustering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An Example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baseline Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#php-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP Tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-Web-Applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Non-PHP Web Application Hosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#static-web-sites" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Static Web Sites
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#handling-muliple-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Handling Muliple Requests
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#apache-specifics" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache Specifics
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Apache Specifics">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#htaccess" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        .htaccess
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#prefork-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Prefork MPM
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Prefork MPM">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#event-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Event MPM
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#worker-mpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Worker MPM
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#compression" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Compression
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#chunked-encoding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Chunked Encoding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP/3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-on-apache" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2 on Apache
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http2-on-nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP2 on nginx
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#servers-supporting-http3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Servers Supporting HTTP/3
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#load-balancing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancing
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Load Balancing">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#cookie-based-sessions-vs-jwt-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookie Based Sessions vs JWT Sessions
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#database-performance-improvements" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Performance Improvements
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Database Performance Improvements">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-replication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Replication
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-clustering" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Clustering
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#an-example" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        An Example
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="An Example">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#the-software" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        The Software
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#baseline-testing" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Baseline Testing
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#database-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Server
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#php-tuning" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP Tuning
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#load-balancer" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Load Balancer
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="web-server-performance">Web Server Performance</h1>
+<p>Need a paragraph explaining about the importance of web server performance.</p>
+<p>Much of the performance of a web application is more related to the application and the way it has been written, however the web server software itself can contribute additional overhead and it does contain some features that might help improve the performance of a slow application.</p>
+<p>If you are reading this because you have a slow application and are looking for ways to make it faster, I would recommend that you instead start by figuring out what is actually slow.  If your application is slow to show the page and your server is not heavily loaded this is pretty much an indication that the problem is your application and no amount of tweaking on the web server is going to help you.  If you have a Wordpress or Drupal site that is lightly loaded and you just want the pages to load faster then you need to look at reworking the page layout (script tags in different places can have an impact on load time), use a CDN for some resources, implement caching, rewrite the theme (some themes use a lot of JS libraries that take several seconds to load in total) or consider replacing the CMS engine with something that works better for your case.  This section is really more focused on situations where things are slow and your website is heavily loaded.</p>
+<h2 id="static-web-sites">Static Web Sites</h2>
+<p>We will start with just static sites because dynamic web site performance is more about processing algorithms. We will talk about making a web application faster in the later part of this chapter.</p>
+<p>A static web site is any site that is simply serving up static files such as HTML, CSS, and Javascript. This simplification will allow us to talk about the performance options available.</p>
+<p>Like in previous chapters we will start by discussing the background theory of performance issues and then we can look at the two web servers, apache and nginx, after.</p>
+<h2 id="handling-muliple-requests">Handling Muliple Requests</h2>
+<p>Go back and take a quick look at the simple web server that I presented at the start of Chapter 2.  The overall flow of this application is: wait for a connection from a client and process the request then close the connection and do it all over again.  While this works when you have only a single client connecting to your server it doesn't do very well if you end up with more than one request at the same time.  Only a single request will actually get serviced at any given time and the others will have to wait.</p>
+<p>If the "server" is busy reading and sending back the file for one client, all other clients must wait until it is finished.  If another request comes in while the server is busy, it will sit in a queue to be processed once the current work is completed.  By default the listen() function sets up a queue size of 128 but this can be changed if needed.  If the queue is full then the client is refused a connection. Even if the client is put into the queue it is possible that the client may end up timing out before the server gets around to servicing the request.</p>
+<p>Since many computers have multiple cores and/or CPUs we can use multiprogramming techniques such as threads and processes to handle multiple requests at the same time.  When a request comes into the server we could create a new thread or a new process to handle the request.  The programming of this new multi-threaded server is outside of the scope of this document (I might change my mind later but today as I write this paragraph I am not doing it).</p>
+<h2 id="apache-specifics">Apache Specifics</h2>
+<h3 id="htaccess">.htaccess</h3>
+<p>The server configuration option called AllowOverride allows the server administrator to distribute configuration changes throughout a web server.  Let's first demonstrates why this feature exists then we'll talk about the performance issues it creates.</p>
+<p>Let's suppose we have the following directory with some HTML files.  If we configure a default Apache site with this as a DocumentRoot we would end up with directory listings of the files as shown in the image.</p>
+<pre><code>root@wsmdemo:/etc/apache2/sites-available# tree /var/www/htdemo/
+/var/www/htdemo/
+|-- file1.html
+|-- file2.html
+\ -- sub
+    \-- file3.html
+
+1 directory, 3 files
+</code></pre>
+<p><img alt="" src="../ch6images/dir_listing.png" /></p>
+<p>Let's suppose that we wanted to allow the directory listing for the 'htdemo' folder but we want to prevent this for the 'sub' folder.  We could implement this by removing the Index option in the sub folder using a normal configuration file:</p>
+<pre><code>&lt;VirtualHost 192.168.29.100:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/htdemo
+    &lt;Directory /var/www/htdemo/sub&gt;
+        Options -Indexes
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;
+</code></pre>
+<p>An alternative to this is to use an <code>AllowOverride</code> directive in the main configuration file such as this:</p>
+<pre><code>&lt;VirtualHost 192.168.29.100:80&gt;
+    ServerAdmin webmaster@localhost
+    DocumentRoot /var/www/htdemo
+    &lt;Directory /var/www/htdemo&gt;
+        AllowOverride all
+    &lt;/Directory&gt;
+
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+&lt;/VirtualHost&gt;
+</code></pre>
+<p>The directive AllowOverride is telling Apache to look in every folder for a file called .htaccess that will contain additional configuration options.  If you were to put the <code>Options -Indexes</code> in an .htaccess file in the sub folder we would end up with the same result.  The override directive doesn't even require a server reload for it to take effect.  Don't become obsessed thinking this is going to solve a bunch of issues because it will make more issues than it is worth.</p>
+<p>The first thing up is why does this exist?  It is not because they though people would be lazy about not wanting to reload pages but it has more to do with allowing non-administrators to be able to perform basic configurations.  This is very important in shared hosting situations where several people are sharing the same server but might need different configurations done such as URL rewriting and/or basic authentication. The directive I demonstrated is a little too flexible and we shouldn't just say "all" but we could specify the types of configuration option that we allow the non-administrators to have access to.</p>
+<p>So why is this being talked about in the performance chapter of this book?  Remember what I wrote before, when apache is being used to AllowOverride, the server much check the contents of the .htaccess files in every folder along the path.  For example if you try to open a resource like http://ipaddress/js/libraries/jquery/jquery.1.2.3.js the server will look for .htaccess files in the DocumentRoot of the site, the js folder, the libraries, folder and the jquery folder as well.  All of this additional checking increased the amount of time it takes to get the actual file from the server.  A lot of <em>bad advice</em> appears on the internet when installing content management systems such as WordPress and Drupal where they are suggesting that you allow override and then put configuration files into .htaccess files.  You really need to take the content of the .htaccess files and move them into a configuration file unless you are on shared hosting where you just don't have the choice.</p>
+<h3 id="prefork-mpm">Prefork MPM</h3>
+<p>The first approach we will look at is call the preform multi-processing module.  This used to be the default but now the default is 'mpm_event'.  We will talke about it anyways but generally you probably wouldn't actually enable this. When the service starts, a main process will be launched which then launches several child processes to serve requests.  When a request comes in it gets directed to one of the child processes.  The server tries to maintain several spare processes.  A typical configuration file looks like this:</p>
+<pre><code># prefork MPM
+# StartServers: number of server processes to start
+# MinSpareServers: minimum number of server processes which are kept spare
+# MaxSpareServers: maximum number of server processes which are kept spare
+# MaxRequestWorkers: maximum number of server processes allowed to start
+# MaxConnectionsPerChild: maximum number of requests a server process serves
+
+&lt;IfModule mpm_prefork_module&gt;
+    StartServers                   5
+    MinSpareServers            5
+    MaxSpareServers           10
+    MaxRequestWorkers        150
+    MaxConnectionsPerChild   0
+&lt;/IfModule&gt;
+</code></pre>
+<p>According to the documentation provided by Apache they suggest that the default parameters are fine with the exception of the MaxRequestWorkers which could be increased if you are expecting a large number of simultaneous requests or reducing this number if your server has limited memory.  The configuration above starts up 5 servers and always tries to keep between 5 and 10 spare servers ready.</p>
+<p>Because this MPM module runs each copy of apache as a process if something happens to the process all the other ones continue to work.  Most people wouldn't use this unless they knew that their code was not thread-safe and needed to run multiple copies in separate processes.  For those who took the operating sytems course you might remember that Python doesn't run in multiple threads very well so this version of apache would be good if your backend programming language is Python.</p>
+<h4 id="event-mpm">Event MPM</h4>
+<p>This is currently the typical default in Ubuntu.  As requests come into the main server, a thread is assigned to handle the work so that we can have multiple threads processing multiple requests.  For those who have taken the operating systems course we know that threads use a lot less resources than processes so having 50 threads is generally going to use less memory than 50 processes but of course it does require that the software is written in a thread-safe way.</p>
+<p>The multi-threaded appraoch could give you trouble if a thread causes the process to crash since it would end up taking down all other handling threads.  Generally, you don't need to worry about this as a web manager or even as an application developer but it is something that you should remember.</p>
+<p>The configuration file is not that much different than the prefork version.</p>
+<pre><code># event MPM
+# StartServers: initial number of server processes to start
+# MinSpareThreads: minimum number of worker threads which are kept spare
+# MaxSpareThreads: maximum number of worker threads which are kept spare
+# ThreadsPerChild: constant number of worker threads in each server process
+# MaxRequestWorkers: maximum number of worker threads
+# MaxConnectionsPerChild: maximum number of requests a server process serves
+&lt;IfModule mpm_event_module&gt;
+    StartServers                   2
+    MinSpareThreads           25
+    MaxSpareThreads           75
+    ThreadLimit                 64
+    ThreadsPerChild           25
+    MaxRequestWorkers        150
+    MaxConnectionsPerChild   0
+&lt;/IfModule&gt;
+</code></pre>
+<h4 id="worker-mpm">Worker MPM</h4>
+<p>This is a combination of multi-threading and multi-processing.</p>
+<h2 id="compression">Compression</h2>
+<p>Although most students these days look at zip file as a simple way of sending a folder of items in a file file by email, the ZIP file is also compressed to make the data smaller.  In the days of very low capacity floppy disks and even USB thumb drives, compression was an absolute necessity because it was the only way that we could send large items and we would just hope that the compressed version of the file was small enough to fit on the storage media we planned to use.</p>
+<p>The HTTP/1.1 protocol allows for the transmission of compressed files.  The server compresses the file and the browser decompresses the file at the remote end just in time.  A browser wanting to use compression will include the header "Accept-Encoding: gzip, deflate".  You can try this on the manual web client but the last time I tried the Mac version it just crashed completely (I'll make a note to fix it).</p>
+<p>Whether to use compression or not depends on the speed of the network and the speed of the machine doing the compression and decompression.  If the amount of network time saved by compressing the files is less than the amount of time required to compress and decompress the data (maybe your server is old and slow) 
+then you might consider disabling the compression on the server.</p>
+<h2 id="chunked-encoding">Chunked Encoding</h2>
+<p>Depending on the configuration of a website you might end up with a response like this:</p>
+<pre><code>HTTP/1.1 200 OK
+Server: nginx/1.18.0 (Ubuntu)
+Date: Sat, 15 Jul 2023 09:39:38 GMT
+Content-Type: text/html; charset=UTF-8
+Transfer-Encoding: chunked
+Connection: close
+
+ada
+</code></pre>
+<p>If you look at this response you will noticed two things, the first is that the Content-Length is not provided abut there is this new thing called Transfer-Encoding which has been set to chuncked.  Rather than than the server getting the entire resource first to figure out the length, the server has elected to send back the data in "chunks".  The chucks appear below and could appear over time rather than all at once.  I've left in the letters 'ada' which is the length of the first chunk (2778 is the decimal equivalent).</p>
+<p>Consider the act of watching a video in a web browser. If we were to use the techniques we have been seeing in this course we know that the browser would issue a GET command but of course we don't want to wait for the video server to download the entire video file to the browser before starting so the server breaks this into a stream of "chunks".  The player on the browser can start playing the chunks as they appear.  There are many other cases there the size of a web page simply isn't known at the start of the request.  Think about a site that allows you to check the status of flights landing at an airport. A server implementing this likely uses a dynamic webpage written in some server side language so that when the visitor hits the page, the data in the database is looked up, a page is generated and then sent back.  Imagine if this web page was quite large because you have a busy airport with a lot of requests from people checking the status. There will be a delay from the time the user hits the page until the page is generated.  Rather than making the client wait until the full page is generated, maybe we could start sending the most recent flights first and then slowly add some more flights as the data is retrieved.</p>
+<p>This is considered a performance item because it allows the browser to start showing things before the full page has been downloaded.</p>
+<h2 id="http2">HTTP2</h2>
+<p>Although most upgrades to software is done to add new features, the upgrade from HTTP/1.1 to HTTP/2 came with significant performance improvements. Unfortunately it is more of a challenge to visualize what the differences are but we will attempt to summarize the performance improvements in this newer version.</p>
+<p>If you use a browser such as Chrome, it is possible to view how many websites are actually using HTTP/2.  To view this, bring up the inspect window and selected Network. In the list of requests, you can right-click and enable the "protocol" column as shown below:</p>
+<p><img alt="" src="../ch6images/protocol_view_chrome.png" /></p>
+<p>In the image, you can see the protocol "h2" which means HTTP/2.  I have purposely not upgraded the server on sit so that you can still see an HTTP/1.1 protocol.  Most websites that support HTTP/2 are likely supporting HTTP/1.1 so if you try to use the manual web client, it will still work.</p>
+<p>The original HTTP/1.1 protocol had some limitations The protocol only allows for a single item to be retrieved with each request. A browser can request to leave the connection open so that the TCP connection and termination handshake isn't applied but if you need 5 files then the browser still needs to issue 5 GET operations and they need to be asked for serially (one at a time and you can only ask for the next request after the current one is complete).  There were also limitations on the number of simultaneous connections between the browser and the server done in the browser; for example from what we see on the Internet the number 6 is very typical while the HTTP/1.1 specification actually says only 2 connections are permitted.  People worked around these limitations by combining a lot of data in a single request and splitting their website up into multiple domains (for example, the HTML comes from html.mydomain.com, images from images.mydomain.com, etc.).</p>
+<p>The HTTP/2 protocol solves a number of performance problems by implementing the following. </p>
+<p>First, the protocol supports "multiplexing" where a single TCP connection can be used for all subsequent requests. The order of the responses is completely arbitrary. You might ask for a CSS file followed by an image file but parts of the image file might come back before parts of the CSS file.</p>
+<p>The headers (i.e. Host, Connection, Cookie, etc) are transmitted in binary format rather than as ASCII characters which means that time is saved by the sending and receiving ends to avoid the conversion between the two formats and the overall size of the messages could be reduced.  Take for example the header 'Content-Type: application/x-www-urlencoded'.  The server (or the browser) needs to scan the header looking for the line starting with Content-Type which would probably consist of code something like this:</p>
+<pre><code>for row in header:
+  if row.startsWith('Content-Type'):
+    processContentType()
+</code></pre>
+<p>However in HTTP/2 the header is reduced to just the value 31 so we can write code that looks like this:</p>
+<pre><code>for row in header:
+  if row[0] == 31:
+    processContentType()
+</code></pre>
+<p>Using a string startsWith() function is going to be much slower than using a single comparison for an integer value.  This description is not meant to be an exhaustive coverage of how HTTP2 works but it gives an idea of what the designers were trying to accomplish.  While it doesn't seem like much, remember that a single web page usually involves a lot of requests and every little bit of savings helps.</p>
+<p>One thing that can be done to optimize loading pages on the internet is to rearrange requests.  I have seen some pages go from 4 second load times to 1 second load times by simply moving &lt;script&gt; tags towards the end of the page (script tags in the header cause the page page to block loading until the entire script is downloaded); the HTTP2 protocol allows for the server to make decisions about which items should be sent back first.</p>
+<p>Finally, HTTP2 supports the concept of "server push".  What we learned in the early part of this course with HTTP is that data is only transferred as a result of a request.  If you consider a typical web site the site contains a lot of JS and CSS files that need to be sent to the browser in order for the page to be displayed correctly.  In HTTP/1.1 the browser would request the HTML file then look through the HTML file and decide that it needed a JS file and CSS file.  In HTTP/2, we can configure the server so that when somebody asks for the HTML file, we send them the HTML file but we can also send the JS and CSS files without being asked for it because we know that the client is going to need it.</p>
+<p>While the HTTP/2 push concept sounds very appealing, it was available for some time on most of the major browsers but it has been discontinued because the claims were that less than 2% of the websites managed to make use of it and it hasn't been implemented in HTTP/3 either.  The suggestion is that the 103 Early Hints response contained many of the same advantages and was much easier to implement. The nginx server with it's latest version has also removed support for it.</p>
+<p>Regardless of the state of the browsers here is one example without push on a small site:
+<img alt="" src="../ch6images/firefox_no_push.png" />
+Then I reconfigured to push the main.css file when the index was asked for:
+<img alt="" src="../ch6images/firefox_push.png" /></p>
+<p>Unfortunately getting HTTP/2 to work on the manual web client isn't really possible because the negotiation of the convertion from HTTP/1.1 to HTTP/2 happens in the TLS handshake and the manual web client doesn't support it.</p>
+<p>The nginx web server doesn't seem to support hc2 (HTTP/2 over cleartext) but it is supported in Apache and you get get responses like this:</p>
+<pre><code>HTTP/1.1 200 OK
+Date: Fri, 14 Jul 2023 13:25:14 GMT
+Server: Apache/2.4.52 (Ubuntu)
+Upgrade: h2,h2c
+Connection: Upgrade
+Last-Modified: Sun, 06 Mar 2022 21:21:37 GMT
+ETag: &quot;23a0-5d993553c7a40&quot;
+Accept-Ranges: bytes
+Content-Length: 9120
+Vary: Accept-Encoding
+Link: &lt;/assets/css/main.css&gt;;rel=preload
+Content-Type: text/html
+</code></pre>
+<p>We can see the Connection of upgrade and the Connection method of h2 or h2c.  We can also by the way spot the server push of the /assets/css/main.css file as well.</p>
+<h2 id="http3">HTTP/3</h2>
+<p>The latest update in HTTP is HTTP/3 which is a complete overhaul.  You can view HTTP/3 traffic using the Network tab of the inspect window (the protocol shows as h3). More and more sites are coming online supporting this version of the protocol. </p>
+<p>The biggest difference in HTTP/3 is that it was modified to use the transport protocol QUIC (a replacement of TCP).  QUIC was designed to be more effective for mobile devices which of course are becoming more predominant for a lot of applications connecting over 5G networks.  The need for the change comes from the fact that when you are using a mobile device, there is a high probability that the end-user's IP address will be switching frequently.</p>
+<p>Although you have probably learned in your networking course that UDP was unreliable and that most applications use a TCP protocol, QUIC was developed to run on top of UDP.  Why did they pick UDP?  Simply because all existing network infrastructure (firewalls, routers, switches, OS kernels, etc) already supported UDP so it was an easy deployment.  Building QUIC directly on top of the IP layer would have significantly slowed down the roll out of the protocol.</p>
+<p>What do we get with QUIC?  If we think about an HTTP/1.1 connection over TLS where you asked for "Connection: close" (which was exactly what we were doing in the first part of this course) each request would start with a TCP handshake followed by a TLS handshake, and then finally the HTTP request could be sent and received.  This means that 3 client-server round-trip network requests would be used to get a simple page content.  With QUIC we can start the TLS handshake immediately without the TCP handshake so that saves one round-trip.  QUIC also supports the concept of 0-RTT which allows the browser to reuse and existing encryption key without having to renegotiate the TLS connection.</p>
+<p><img alt="" src="../ch6images/tcp_quic_sequence.png" /></p>
+<p>With QUIC, the browser can make multiple simultaneous requests, called streams, and if any packet is lost in one of the streams, only that stream is affected. This is possible because the underlying protocol is UDP. With HTTP/2 any packet loss in any of the streams would result in all the streams being halted due to the TCP sliding window.</p>
+<p>The Apache server does not support HTTP3 and according to comments found on line it probably never will!  The nginx server on the other hand does support HTTP3 so it is expected that Apache will end up becoming obsolete in favor of nginx or the new LightSpeed server which claims to support Apache configuration files directly.  This means a rewrite of this book where Apache becomes the second class citizen!</p>
+<p><img alt="" src="../ch6images/http_stacks.png" /></p>
+<h2 id="http2-on-apache">HTTP2 on Apache</h2>
+<p>The module named http2 needs to be enabled and you will get support for HTTP/2 with the exception of the server push items.  If you look at the http2.conf file you will find this line:</p>
+<pre><code>Protocols h2 h2c http/1.1 
+</code></pre>
+<p>which can be read in the order of preference.  If you move the http/1.1 to the start the server will not make suggested upgrade responses for everything.</p>
+<h2 id="http2-on-nginx">HTTP2 on nginx</h2>
+<p>Enabling HTTP/2 on nginx is relatively straightforward. Consider the following configuration file:</p>
+<pre><code>server {
+    listen 443 ssl http2;
+    root /var/www/h2;
+    ssl_certificate /etc/nginx/ssl/test.crt;
+    ssl_certificate_key /etc/nginx/ssl/test.key;
+}
+</code></pre>
+<p>This will allow for http2 over ssl. You will be able to see this by looking at the protocol in use in the browser for the resources. In chrome the letters 'h2' will appear instead of http/1.1.</p>
+<p>I will not talk about the HTTP/2 push features given that they are being removed.</p>
+<h2 id="servers-supporting-http3">Servers Supporting HTTP/3</h2>
+<p>It seems that the expectation is that Apache will never support HTTP/3. The nginx server does support it but not the version that shows up with Ubuntu. You can easily compile the latest version from source or use a PPA to install the latest.  I was able to sort of make 1.25 work but in Wireshark, the traffic was being listed as UDP instead of QUIC when using Firefox but when using Chrome, it refused to switch away from HTTP/1.1.  I need to perform some analysis to find out why the incorrect protocol was showing with chrome but likely it is related to the same problem of UDP vs QUIC in wireshark.</p>
+<p>The new player in town is openlitespeed which does support HTTP/3.  Unfortunately I wasn't able to compile this on my M2 Mac so I have no proof that things work yet but I will update this section of the book once I have things working.  I was able to make openlitespeed work on an Intel VM but could not get the protocol beyond HTTP/2; more work is required to find out why.</p>
+<h2 id="load-balancing">Load Balancing</h2>
+<p>In most web application the majority of the requests are not for simple files but rather to interact with some database.  The incoming message needs to be decoded and routed to a specific code that is written to handle the request.  Then the code usually needs to update and/or fetch data from the database, manipulate the data into some useful form for the application then finally the page or data is sent back to the client.</p>
+<p>One of the bottlenecks in processing the request is the actual language processing itself.  If you find that when you do your performance loading that the CPU is the problem, a very typical way of fixing it is to just add more CPUs!  Of course you can't usually just open the cover and stuff another CPU into place but what you can do is configure a load balander that will split the load over multiple servers.  If each server can handle 5000 simultaneous requests then 2 servers would in theory be able to handle 10,000 simultaneous requests.</p>
+<p>We will call the server that can actually process the requests as the "application server".  The application servers will generally still have a basic web server to allow for HTTP conversations between the load balancer and the application server but other communication protocols could be possible.</p>
+<p>Suppose that we have a load balancer and 3 application servers. We could configure the first request to be sent to server 1, then the next request to server 2, the next to server 3, the next back to server 1 again.</p>
+<p>The number of application processing servers can easily be scaled up or down as needed.  If we know that we will be seeing a huge spike in access we could easily spin up additional application procesors in advance or we can even write something to monitor the application servers and automatically add more as the CPU usage goes high.  </p>
+<p>In addition to handling the higher demand, the load balancing approach also gives us the ability to handle failed applications servers and the overall system can just continue to work.</p>
+<p>One very useful technique is to "terminate the ssl" at the load balancer.  If your data center is secure, there is no reason to pass the requests between the load balancer and the application servers using HTTPs, it would only increase the amount of work on each request reaching the application servers.  Of course we need to ensure that the network is in fact secure between the load balancer and the servers.</p>
+<h4 id="cookie-based-sessions-vs-jwt-sessions">Cookie Based Sessions vs JWT Sessions</h4>
+<p>The theory is great but there are serious problems with session based systems.  Normal PHP session values are kept in files on the application server.  If we log into application server 1, the next request to application server 2 will result in a security exception because that server doesn't know anything about the session that was started on server 1.  We can either use the concept of "sticky sessions" or we can modify our program a bit to either use JSON Web Tokens or Database Sessions.</p>
+<h2 id="database-performance-improvements">Database Performance Improvements</h2>
+<p>The database is a very critical part of any web application.  Just about every page that the user interacts with either reads something from the database or writes something to it and read some more data.</p>
+<p>This section is not meant to cover database performance as it it a complete course on its own.  I will just mention the technologies that are possible and show some images of what is happening.</p>
+<p>One of the first things that you should consider with a very busy website is to remove the database part from the application server completely.  The system requirements for a database server are quite different than a web application and it needs a different type of tuning as database servers often need very fast disk access and perhaps a lot of memory to try and keep things cached in RAM.</p>
+<p>If a single server database is not fast enough, the concept of load balancing also exists for database servers but they go by one of two names, either replication or clustering.</p>
+<h3 id="database-replication">Database Replication</h3>
+<p>Most applications tend to have a lot of reads compared to the number of writes. If you think about a website like amazon.com, you know that a lot of people simple browse the site to find out prices and read reviews of products but a lot less people actually buy items in comparison.  A very typical trick is to have one master database where the data is written and have multiple copies of slave databases where the data can be read.</p>
+<p>A replication solution does allow for minimal fail overs.  If a slave fails, it is easy enough for an application server to just switch to another slave.  If the master fails, the slaves at least have a relatively up-to-date copy.</p>
+<p><img alt="" src="../ch6images/replication.png" />
+Even with a single application server, having the reads split over two databases can help because two SQL select statements can be processed at the same time.  This does require some load balancing library on the application server or else you can set up a TCP load balancer between the application server and the slaves.</p>
+<h3 id="database-clustering">Database Clustering</h3>
+<p>An alternative to database replication is the concept of database clustering.  In clustering you have a collection of data nodes all connected with a very high speed replication network.  When a request comes into the cluster, the front end server forwards the request to one of the processing nodes (just like load balancing), the processing node completes the request and if there are any changes required the changes are pushed in real-time to all the other nodes.</p>
+<p>Most database cluster allow for failover of processing nodes,</p>
+<h2 id="an-example">An Example</h2>
+<p>It is great to talk about performance improvements but can we actually implement the suggestions from this chapter of the book and actually manage to improve something?  I decided to give it a try and I'll report on whatever I end up finding even if it is not a good result!</p>
+<p>We need an application and of course a way to test it under load.  We have the HijackBank application so this will be our application and we will use jMeter to do the load testing.  On campus we have access to a server with a pair of 16 core Xeon CPUs where we can create a bunch of VMs. so we will use that. Unfortunately the disk storage on this particular server is a set of 8 10k RPM SAS drives configured as RAID10; a set of SSDs might provide better support.</p>
+<p>I didn't bother with any work on HTTP/2 for this test. The jMeter application doesn't support HTTP/2 directly without some plug-in and even if I installed this plug in, I am not expecting any improvements given that everything is basically a local connection and I was more focused on the application throughput.</p>
+<p>Here are the results from the my experiment. The descriptions are from the "bottom up".</p>
+<p><img alt="" src="../ch6images/hj_tuning_results.png" /></p>
+<h3 id="the-software">The Software</h3>
+<p>The initial software was written using PHP/MySQL because that is the server that I had access to. I used the standard sessions from PHP and this needed to be reworked so that we could eventually load balance the solution.  I decided to rework the software to use JSON web tokens; there was a cost to work as it required modification to several parts of the software and of course a bunch of testing.</p>
+<p>Remember that JSON web tokens are tokens generated by the server and digitally signed. If somebody attempts to manipulate the token values the server will find out because the signature will not match.  Although web tokens generally should not be put into cookies, I decided to use cookies because it was easier than trying to modify the application to use bearer tokens.  I will spare you the details of the changes but because the application is relatively small the changes were done in around 20 minutes.</p>
+<h3 id="baseline-testing">Baseline Testing</h3>
+<p>The first test that I performed was to just deploy the stock Apache web server.  I decided to include the SSL certificate from the start since the negotiation of TLS is finitely included in real life web applications.  I used FPM-PHP as the PHP processing module since I knew I would be switching to nginx immediately after.</p>
+<p>I ran jMeter for various numbers of threads (10, 20, 50, 75, 100, 150, and 200) and filtered out errors.  I ran each test for a minimum of 1 minute and then took the throughput reading after the numbers have more or less stabilized.</p>
+<p>After collecting the data points for Apache2, I installed nginx and reran the tests.</p>
+<p>One interesting thing that appeared during this baseline test was the number of network errors under Apache2 and the resulting decrease in throughput. You can notice as the number of simultaneous users increased beyond 75, the throughput started to decrease.  During the test, the number of network errors leading to disconnections started around 50 and became quite prevalent towards the very high load numbers.  These errors were simply not present for any of the tests under nginx.  Another important item to note was that the CPU was completely maxed out on my server starting around 50 users. </p>
+<p>An important thing when tuning a web server to find out what is the bottle neck and make modifications based on this rather than just going for some sort of 
+suggestions from online.  For example, the RAM usage was nowhere near the capacity so the naive approach of adding more memory would not have helped at all.</p>
+<p>Since I had nginx installed, I decided to tweak the parameters called worker_processes and worker_connections. The worker_processes configuration was set to "auto" which meant in my case that 2 copies of nginx were running because I had 2 CPU cores.  The number of worker connections was set initially to 768.  Modifying these values to anything else generally lowered the throughput a small amount.  This was not unexpected because the CPU was already maxed out.  If I had increased the number of CPU cores then certainly we would have been an improvement.  I put all of the default settings back to their defaults before moving onto the next step. </p>
+<h3 id="database-server">Database Server</h3>
+<p>While running the high loads on the baseline configuration, the mysqld process was found to be using the most CPU.  I decided to take the database and move it to a separate server so that I would isolate the CPU used by the web application and the CPU used by the database.</p>
+<p>A few changes were required to the connection string (instead of localhost, I put the IP address of the database server) and of course the user on the database had to be created using</p>
+<pre><code>create user badbank@'%' identified by 'lljlkjl';
+</code></pre>
+<p>to allow for the user connection from an outside client and a small tweak had to be made on the mysql configuration file to allow the server to listen to the IP network address rather than localhost. Although MySQL does support encrypted connections, I decided to leave everything in clear text in order to make the communication between the web application and the database server be as fast as possible.  This is an acceptable approach providing that the network between the application server and the database is trusted</p>
+<p>The result of the rework was that the web application server's CPUs ran around 70% and the database CPUs were around 40%.  The performance increased slightly. I suspect that the increase came from the CPU on the application server not having to be shared with the database server.</p>
+<h3 id="php-tuning">PHP Tuning</h3>
+<p>I did experiment once again with the worker_processes and worker_connections at this point but no change was observed in either the throughput of the CPU utilization.</p>
+<p>I noticed that under load, only 5 PHP processes were running. Since I was trying to maximize the CPU usage, I looked through the www.conf file for php-fpm and found:</p>
+<pre><code>pm.max_children = 5
+</code></pre>
+<p>This configuration item says to run only 5 processes in the pool.  I modified this number until I got the CPU utilization to 100%.  For my particular server the number 12 was picked. Any further increases did not increase any performance.  The other values in the php-fpm configuration have to do with how many processes are started and how quickly things ramp.  I just left the other values but you could increase the starting number if you wanted to.</p>
+<p>The result was a 25% increase in throughput compared to the baseline configuration.  The most important lesson from this adjustment is that a web application is both the web server as well as the scripting language and the scripting language processing likely has much more impact on performance that basic web server tuning.</p>
+<p>An interesting modification that I want to try is to rewrite the application if different languages and perform the tests on the same server.  I would really like to see the application ported to Java/C# and NodeJS. I do have a NodeJS version of the application but it uses MongoDB instead of MySQL. The result was quite a bit better but a lot of the performance improvements probably came from the way the data was stored in the database. I don't expect much of the difference came from the language but it would be interesting to compare a compiled to a non-compiled language and perhaps this is my task.</p>
+<h2 id="load-balancer">Load Balancer</h2>
+<p>Given that I am not going to rewrite the application in a different language, I decided that given our application server was now maxed out with the 12 PHP processes, there isn't much tuning left except to find a way to scale up by using multiple application servers and a load balancer.</p>
+<p>I decided to start with only 2 applications servers and a load balancer. The configuration for the load balancer was just:</p>
+<pre><code>upstream hjapp {
+   server 192.168.30.102;
+   server 192.168.30.103;
+}
+
+location / {
+   proxy_pass http://hjapp;
+}
+</code></pre>
+<p>The TLS connection was terminated at the load balancer and plain HTTP traffic was sent to the application servers.</p>
+<p>Under light load conditions the throughput was actually reduced a small amount. This is not surprising given that each request needs to pass through two servers.  Under heavy loads, this load balancing technique immediately starts to stand out a serious improvements.  From the graph, you can see that at 200 users the throughput has reached 1500 req/sec compared to the 660 req/sec that we started with when we had a single server.</p>
+<p>Could we get even more throughput if we increase the number of application servers?  I didn't bother adding more because with the load of 200 simultaneous connections I noticed the the MySQL server was completely maxed out. Adding more application servers is not going to increase the throughput at this point unless we can make the database server faster.  We would either increase the power fo the database server (additional CPU cores would be the biggest improvement) or we could go for a replication or clustering approach.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

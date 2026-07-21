@@ -1,0 +1,1107 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../02-Web-Servers/">
+      
+      
+        <link rel="next" href="../04-DNS/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>Dynamic Web Sites - Web Server Management</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#dynamic-web-sites" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Web Server Management" class="md-header__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Web Server Management
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              Dynamic Web Sites
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Web Server Management" class="md-nav__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Web Server Management
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01-HTTP-Protocol/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-Web-Servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Web Server Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Web Sites
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Web Sites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cgi-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGI Program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fast-cgi-programs-and-proxy-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fast CGI Programs and Proxy Forwarding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mod_php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mod_php
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mod_php">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fastcgi-process-manager-fpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FastCGI Process Manager (FPM)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FastCGI Process Manager (FPM)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodejs-express" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node.JS Express
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Node.JS Express">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Application
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Application">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apache2-proxy-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache2 Proxy Forward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nginx-proxy-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx Proxy Forward
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Databases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Users
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain Name System (DNS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-Web-Security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Server Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-Web-Applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Non-PHP Web Application Hosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#cgi-program" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        CGI Program
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#fast-cgi-programs-and-proxy-forwarding" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Fast CGI Programs and Proxy Forwarding
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        PHP
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="PHP">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#mod_php" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        mod_php
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="mod_php">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#fastcgi-process-manager-fpm" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        FastCGI Process Manager (FPM)
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="FastCGI Process Manager (FPM)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#nginx_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#nodejs-express" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Node.JS Express
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Node.JS Express">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#test-application" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Test Application
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Test Application">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#apache2-proxy-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Apache2 Proxy Forward
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#nginx-proxy-forward" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        nginx Proxy Forward
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#databases" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Databases
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Databases">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#database-users" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Database Users
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="dynamic-web-sites">Dynamic Web Sites</h1>
+<p>In the previous chapter we looked at the configuration options for our web server software where we assume that the content being served up is static.  A static website is a site where the data being served up is always the same unless you modify the files and change it.  For the most part this is the type of website that you would have created in the Web Tech I course.</p>
+<p>More interesting websites occur when the user can view information that changes over time or can interact with the website to make changes.  Think of boring things would be on social media if you have to maintain the HTML/CSS yourself to post new items.  Dynamic sites use a combination of a programming language and a data source so that pages can be changed each time that a page is loaded.</p>
+<h2 id="cgi-program">CGI Program</h2>
+<p>The first type of dynamic programming model for the web was called the common gateway interface (CGI) which was a standard way for programs to interact with the web server.  Although we hardly write programs this way these days it is still worth creating a very small demonstration program so that we can get the idea of how these programs work and how they are configured.  Sometimes you are asked to deploy some software that is written this way.</p>
+<p>The first thing that we will do is write a small program using the Python language since everybody is familiar with it due to the prerequisites for this course.  Things will be a bit different because we will be setting up the program to be run outside of an IDE where we normally write it.</p>
+<pre><code>#!/usr/bin/python3
+import datetime
+print(&quot;Content-Type: text/html\n&quot;)
+print(&quot;This is a python program&lt;br&gt;&quot;)
+now = datetime.datetime.now()
+current_time = now.strftime(&quot;%H:%M:%S&quot;)
+print(&quot;Current time is &quot;, current_time)
+</code></pre>
+<p>The first line of the program is a bit unusual, it is a comment but the #! indicates that it is a special comment that the operating system will use to determine what type of program it is.  In this case when we run the program we will use the python3 interpreter.  The rest of the program is just standard Python with the exception that we started with the output "Content-Type: text/html" followed by one blank line.  Hopefully you recognize this from the HTTP chapter that we studied in the first part of this course.  Another thing that we should do is to make the program executable and we will place this file into the /usr/lib/cgi-bin folder.</p>
+<p>In order to run CGI scripts on a Linux server you need to enable the <code>cgid</code> module and restart the apache server.  This module will be configured by default to take any request that comes on the URI /cgi-bin from a site and run the corresponding script in the /usr/lib/cgi-bin folder.</p>
+<p>If we called the Python file demo.py then we could start this script by visiting the URL http://192.168.132.11/cgi-bin/demo.py.  The interesting thing of course isn't that we see the Python file but rather we see the output of the result of running the Python program.  Since the program included the current time, each time that you load the file, you will see a new time appearing.  The output from the Python program of course has be HTML in order for any formatting to work.</p>
+<h2 id="fast-cgi-programs-and-proxy-forwarding">Fast CGI Programs and Proxy Forwarding</h2>
+<p>The CGI specification has been around since the early days of the internet and it works by having the web server convert each request into the running of the program. This is fine and it works but the problem has to do with performance.  Each time that a request comes into the server a new copy of the program needs to be run.</p>
+<p>In order to make things faster, one trick is to load the program once and leave it running and only process the request.  This would help with the performance by avoiding the demand paging that most operating systems implement.  The FastCGI approach requires another service which is running all of the time. This service can be a process on the same physical server or it can even be on a different computer.</p>
+<p>Configuring a FastCGI service is considerably more complicated even for a simple demonstration like what we did in our application that printed a welcome message followed by the time.  Here we will rewrite the Python program using the fastcgi module will will do all of our communication with the web server.</p>
+<pre><code>#!/usr/bin/python3
+
+from fastcgi import fastcgi
+import os
+import sys, datetime
+
+@fastcgi()
+def hello():
+    sys.stdout.write(f&quot;Content-type: text/html\r\n\r\n&lt;html&gt;&quot;)
+    sys.stdout.write(f&quot;This is a FastCGI service&lt;br&gt;&quot;)
+    now = datetime.datetime.now()
+    current_time = now.strftime(&quot;%H:%M:%S&quot;)
+    sys.stdout.write(&quot;Current time is &quot; + str( current_time))
+    sys.stdout.write(&quot;&lt;/html&gt;\r\n&quot;)
+</code></pre>
+<p>The code is quite different. You will notice that there is no <em>main</em> code.  The @fastcgi directive tells the python interpreter to run the built-in main program that creates a Unix domain socket in the current folder so that the web server can communicate with it.  Otherwise when you run the program, it looks like the application has just hung and isn't responding but in reality it is listening on a socket in the current folder for incoming connections.</p>
+<p>[ sequence diagram for a FastCGI ]</p>
+<h2 id="php">PHP</h2>
+<p>Love it or hate it, PHP is still one of the most popular backend web programming languages so it get is own section in this chapter. PHP was programming language designed to be mixed together with HTHML inside the tags <code>&lt;?php</code> and <code>?&gt;</code>.  When a page is loaded anything inside these tags will be processed and replaced by any output.</p>
+<p>Consider the following program:</p>
+<pre><code>&lt;h1&gt;Current Time&lt;/h1&gt;
+&lt;?php
+$date = date('d-m-y h:i:s');
+echo &quot;The current time is $date&lt;br&gt;&quot;;
+?&gt;
+</code></pre>
+<p>The first line is just regular HTML so that would be displayed directly The next 4 lines however switch to PHP mode and so a properly rendered output would not show the code but only the result of the echo statement.</p>
+<h3 id="mod_php">mod_php</h3>
+<p><em>Although we will do this in the lab, it is recommended that instead of mod_php that you use the FastCGI deployment instead as described in the next section.</em></p>
+<p>The easiest way to run PHP using Apache is the mod_php module. This is very simple to install and get running.  The simplicity comes at a price because mod_php runs like the old CGI script where each time you load a page involving PHP, the PHP interpreter is loaded and the input file is parsed and the program is run.</p>
+<p>Installing the module requires two things, maybe!?  I have to say the word maybe because depending on the order that things get installed you might be able to skip some steps as the Ubuntu package for PHP will usually install mod_php  which can actually cause you trouble if you didn't want it installed (because you wanted the FastCGI version instead).</p>
+<p>The name of the Ubuntu package is <code>libapache2-mod-php</code>.  I would avoid specifying the version number (i.e. libapache2-mod-php7.4) and just use the unnumbered version which would give you the latest officially supported version for your Linux distribution.  Once this package is installed head to your Apache configuration and verify the following.</p>
+<p>There should be a phpX.load and phpX.conf in the /etc/apache2/mods-available folder.  You can then check the /etc/apache2/mods-enabled folder to see if the symbolic links have been put in place.  If not then you will need to enable to module with the <code>a2enmod phpX.conf</code> command (replace the X with the version number of course) and restart the apache server.</p>
+<p>If you look at the phpX.conf file you should see a directive like this:</p>
+<pre><code>&lt;FilesMatch &quot;.+\.ph(ar|p|tml)$&quot;&gt;
+    SetHandler application/x-httpd-php
+&lt;/FilesMatch&gt;
+</code></pre>
+<p>This tells apache that any files that end in .php, .phar, .phtml will all be processed using the x-httpd-php handler.</p>
+<p>To verify that things are working correctly, the best thing you can do is to write a small PHP file containing the single line <code>phpinfo()</code> and then visit the page using your browser.  You will want to make sure that you do not actually see the code but instead you see the configuration information about PHP.  The item of interest besides the version number is the <em>Server API</em> line which should say "Apache 2.0 Handler".</p>
+<p><img alt="" src="../ch3images/mod_php_output.png" /></p>
+<h4 id="nginx">nginx</h4>
+<p>The nginx server does not have a corresponding module to process PHP.  For this web server, you need to switch to the FastCGI process manager instead. </p>
+<h3 id="fastcgi-process-manager-fpm">FastCGI Process Manager (FPM)</h3>
+<p>If you search around on the internet about mod_php and FPM you will find many people suggesting that FPM will be faster... after all it contains the word "fast" in it!  But in reality you don't get any performance improvements unless you building up a cluster to run PHP distributed across many nodes.  However it is still important to know how to configure this as it is the only way to interface Apache to other server side programs and is the only way to interface PHP to nginx and Microsoft IIS.</p>
+<p>In mod_php, the PHP libraries are just loaded along with Apache itself.  When a request comes in with the .php extension, Apache simply calls the PHP code to interpret the request and translate the PHP into HTML.  When using FPM, PHP is run in a separate process and a message is sent from Apache to the PHP process and waits for a response.  This additional request and response does cost time.</p>
+<p>Are we gaining anything from using FPM?  The big gain comes from a security point of view.  When using mod_php, the application is run as the www-data user (in Ubuntu) but when using FPM the PHP process will execute the code as the owner of the file.. so if you are careful in your ownership settings in the /var/www folder you can run the code as a user with less privileges.</p>
+<table>
+<thead>
+<tr>
+<th>Attribute</th>
+<th>mod_php</th>
+<th>CGI</th>
+<th>suPHP</th>
+<th>FastCGI</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Memory usage</td>
+<td>Low</td>
+<td>Low</td>
+<td>Low</td>
+<td>High</td>
+</tr>
+<tr>
+<td>CPU usage</td>
+<td>Low</td>
+<td>High</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>Low</td>
+<td>Low</td>
+<td>High</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Run as file owner</td>
+<td>No</td>
+<td>No</td>
+<td>Yes</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Overall Performance</td>
+<td>Fast</td>
+<td>Slow</td>
+<td>Slow</td>
+<td>Fast</td>
+</tr>
+</tbody>
+</table>
+<p>As you can see from the table there isn't really any performance increases directly. However if you were to build up a cluster of PHP processing nodes (whose job is to only run PHP) then it is possible that you could off-load the heavy PHP CPU activity to other machines providing that the network was fast enough.</p>
+<p>In order to configure FPM on Ubuntu, you will need to install the php-fpm package.  This will not automatically enable FPM, you still need to reconfigure apache in order to use these new modules.</p>
+<p>You will need to disable the phpX configuration and enable the proxy_fcgi and setenvif modules as well as enabling the phpX-fpm configuration.  The phpx-fpm.conf file contains from the conf-enabled folder holds the magical setting that makes everything work:</p>
+<pre><code>    &lt;FilesMatch &quot;.+\.ph(ar|p|tml)$&quot;&gt;
+        SetHandler &quot;proxy:unix:/run/php/php7.4-fpm.sock|fcgi://localhost&quot;
+    &lt;/FilesMatch&gt;
+</code></pre>
+<p>We have seen the <code>FilesMatch</code> directive before which is telling use that any files that end in .phar, .php, .phtml should be handled by the FPM module.  The long string in the SetHandler directive is telling apache to pass the request (called a proxy) to fcgi handler on this same server (localhost) by communicating with the Unix socket found at /run/php/php7.4-fpm.sock.  Sockets are used to communicate between two processes and you will have seen this in either the Operating Systems course or the network programming course.</p>
+<p>To verify that the configuration is done correctly, you would need to restart the apache server and once again visit your test.php file.  This time you should see the name FPM/FastCGI for the ServerAPI.</p>
+<p><img alt="" src="../ch3images/fpm_php_output.png" /></p>
+<p>Upon changing the processing from mod_php to fpm_php, you might not really see any significant improvements unless your site is heavily loaded.  We will learn about how to heavily load a site using a Python library in the course.</p>
+<h4 id="nginx_1">nginx</h4>
+<p>As mentioned in the previous section, if we are using the nginx server then there is no choice but to use the FPM approach of dealing with PHP code.  You will still obviously need the php-fpm package installed before you can start.</p>
+<p>The configuration is typically done on a site-by-site basis and the following would be placed into a server context:</p>
+<pre><code>    location ~ \.php$ {
+            fastcgi_pass unix:/run/php/php7.4-fpm.sock;
+            include fastcgi.conf;
+    }
+</code></pre>
+<p>Reading this configuration is quite straightforward compared to the apache version.  It says to match everything that ends in .php and forward it to the FastCGI process on the Unix socket at the location /run/php/php7.4-fpm.sock.  Unfortunately the include fastcgi.conf is required as well since there are number of variables that are set by the file.</p>
+<h2 id="nodejs-express">Node.JS Express</h2>
+<p>Node.JS has become a very popular server side scripting which is heavily based on the JavaScript programming language.  We will not be able to cover the programming language here but we will be looking at the language from a deployment point of view given that most of the time these types of server programs are placed behind a proxy.</p>
+<p>Unfortunately the node.js version supplied by the standard apt package for Ubuntu is ancient!  As I am writing this document Ubuntu 22 will deploy node.js version 12 but node.js version 18 is the latest version.  Almost no developer will be interested in using a node.js version that is many years behind.  To install a more recent version of node.js requires that we either compile the package from source or we install a private package archive (PPA).  Compiling the interpreter from source is very long (expect an hour and a lot of additional package installations needed) while installing a PPA can cause you maintenance problems when you try to upgrade you Ubuntu server version. </p>
+<p>Regardless of the ancient version of node.js we will proceed in this course using whatever the officially supported version of node.js is available under Ubuntu.  The purpose of this course is not to be writing node applications but rather to be configuring web servers that can serve up the output of the node applications. I will assume that you have updated to Ubuntu 22 which will provide node.js v12.</p>
+<p>We will need to start by installing the node.js package which can be done by <code>apt install nodejs</code>.  Once this package is installed try running <code>nodejs -v</code> to check the version number to make sure you have version 12. You will also need to install the node package manager with the command <code>apt install npm</code>.</p>
+<h3 id="test-application">Test Application</h3>
+<p>We are going to build a very simple web service that prints out the current time along with a small header like we have been doing before.  </p>
+<p>You will need to put the application in some folder so we will pick the /var/www/nodedemo.  You will need to go to that folder and run the command <code>npm init</code> to create a basic information file then <code>npm install express</code> to download the web service library that we will use.</p>
+<p>Once installed we can write the application:</p>
+<pre><code>const express = require('express')
+const app = express()
+const port = 3000
+
+app.get('/', (req, res) =&gt; {
+  let now = new Date()
+  let page = '&lt;h1&gt;This is a NodeJS Application&lt;/h1&gt;' + now
+  res.send(page)
+})
+
+app.listen(port, () =&gt; {
+  console.log(`Example app listening on port ${port}`)
+})
+</code></pre>
+<p>This application creates a web service that is connected to port 3000 that when somebody asks for the root resource (i.e. http://192.168.30.132/) the application will return a small page containing an h1 header followed by the current time.  You can run the application from the command line using <code>node main.js</code> (assuming that you called the file main.js) and then try visiting the page using the browser but pointing at port 3000.</p>
+<p>Although it is possible to have the express application bind directly to port 80, most deployments would not do this due to security concerns.  If you did this, you would be responsible for everything including handling the deployment images, the deployment of simple HTML files and even the HTTPS certificate management all by hand.  Most deployments would let this application run on port 3000 and we would configure a front end server (either apache or nginx) to handle the main traffic and send only the requests that need to go to node via a proxy like we were doing in the FastCGI approach.</p>
+<h4 id="apache2-proxy-forward">Apache2 Proxy Forward</h4>
+<p>Since this time we will be forwarding requests to an HTTP service rather than a FastCGI service we will need to enable the proxy_http module from apache with <code>a2enmod proxy_http</code>.  Once that is done we can make a very simple Directive in our VirtualHost configuration</p>
+<pre><code>&lt;VirtualHost *:80&gt;
+    ServerAdmin robert@donot.bother.me
+    ServerName green.demo
+    DocumentRoot /var/www/green
+    ErrorDocument 404 /missing.html
+    ErrorLog ${APACHE_LOG_DIR}/error.log
+    CustomLog ${APACHE_LOG_DIR}/access.log combined
+    ProxyPass &quot;/code&quot; http://localhost:3000
+&lt;/VirtualHost&gt;
+</code></pre>
+<p>The final line in the configuration is the ProxyPass which says to map everything that starts with /code to be sent to the localhost on port 3000.  </p>
+<h4 id="nginx-proxy-forward">nginx Proxy Forward</h4>
+<p>Configuration a proxy on nginx is not very difficult but does require careful attention to the slashes!</p>
+<pre><code>server {
+    root /var/www/green;
+    index index.html;
+    server_name green.test.demo;
+    rewrite ^/photos/(.*)$ /pictures/$1 redirect;
+    location / {
+        try_files $uri $uri/ =404;
+    }
+    location /code/ {
+       proxy_pass http://localhost:3000/;
+    }
+}
+</code></pre>
+<p>Similar to the configuration of Apache we are are going to send everything that starts with /code/ to the HTTP server listening on port 3000 of the current server.  Note the trailing slash at the end of the proxy destination.</p>
+<h2 id="databases">Databases</h2>
+<p>Having PHP, or some other programming language running on the server, generating HTML for the browser to display it nice but where does it get its data?  If you think of a site like amazon.com, the product descriptions, the prices, the reviews, etc all need to be stored somewhere for the scripting engine to generate the correct HTML.  A common place to keep data is in a database management system such as MySQL or MongoDB.  These two databases are by far the most common databases in existence on websites currently so it makes sense that we focus on those two items.  The purpose of this section in the book is not to cover the basics of database design but rather we want to cover the management of the databases which includes the deployment of datasets to our server and the user management.  I assume that the reader is fluent in MySQL type databases as well as MongoDB as they are covered in the INFS2201 course which should have been taken in the second year.</p>
+<p>Unfortunately each system has slightly different terminology so there can be some confusion.</p>
+<h3 id="database-users">Database Users</h3>
+<p>In many database systems, user accounts on the database are completely separate from user accounts on the Linux system.  The only </p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>

@@ -1,0 +1,1615 @@
+
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../00-introduction/">
+      
+      
+        <link rel="next" href="../02-Web-Servers/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>HTTP Protocol - Web Server Management</title>
+      
+    
+    
+      <link rel="stylesheet" href="../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#http-protocol" class="md-skip">
+          Skip to content
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Header">
+    <a href=".." title="Web Server Management" class="md-header__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Web Server Management
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              HTTP Protocol
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Search" placeholder="Search" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Search">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Clear" aria-label="Clear" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Initializing search
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href=".." title="Web Server Management" class="md-nav__button md-logo" aria-label="Web Server Management" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Web Server Management
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../00-introduction/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Introduction
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocol
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    HTTP Protocol
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="URLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uri-vs-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URI vs URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP Requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-alive-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep Alive Connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-header-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Header Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-body-separator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header Body Separator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#body-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Body Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Header
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Body
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-requests-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Requests and Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uri-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URI Not Found
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redirection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permanent-vs-temporary-redirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permanent vs Temporary Redirection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relative-and-absolute-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relative and Absolute Paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#server-side-vs-client-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server Side vs Client Side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-agent-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Agent String
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#site-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Site Names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sending-data-to-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending Data to the Server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sending Data to the Server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoding-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoding Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#website-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Website Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cookies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-web-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Web Tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02-Web-Servers/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Standard Web Server Software
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03-Dynamic-Sites/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Dynamic Web Sites
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04-DNS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Domain Name System (DNS)
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05-Web-Security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Security
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06-Performance/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Web Server Performance
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07-Web-Applications/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Non-PHP Web Application Hosting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Table of contents">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Table of contents
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#urls" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URLs
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="URLs">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#uri-vs-url" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URI vs URL
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-requests" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Requests
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="HTTP Requests">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#keep-alive-connections" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Keep Alive Connections
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#other-header-options" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Other Header Options
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#header-body-separator" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Header Body Separator
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#body-contents" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Body Contents
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-header" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Header
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#response-body" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Response Body
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-requests-and-responses" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Requests and Responses
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#uri-not-found" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        URI Not Found
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#redirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Redirection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#permanent-vs-temporary-redirection" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Permanent vs Temporary Redirection
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#relative-and-absolute-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Relative and Absolute Paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#server-side-vs-client-side" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Server Side vs Client Side
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#language-support" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Language Support
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#user-agent-string" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        User Agent String
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#site-names" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Site Names
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#sending-data-to-the-server" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Sending Data to the Server
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Sending Data to the Server">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#encoding-parameters" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Encoding Parameters
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#website-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Website Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#basic-authentication" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Basic Authentication
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#http-sessions" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        HTTP Sessions
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#cookies" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cookies
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#json-web-tokens" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        JSON Web Tokens
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="http-protocol">HTTP Protocol</h1>
+<p>To transfer HTML files from a web server to a browser on your computer requires some sort of protocol.  The hyper-text transfer protocol (HTTP) was developed for he primary purpose of transferring such files.  The protocol was designed to be client initiated where the client requests some information and the server responds with the information.</p>
+<p><img alt="" src="../ch1images/http_request_response.png" /></p>
+<p>The message from the client is called the request and the message from the server is called the response.  The server itself however never initiates any of the requests, it is always done by the client.  This technique is called a "pull" which makes HTTP a challenge to use in a "push type" environment.  If you think about WhatApp web, this type of application shows new messages immediately as they are typed by the person at the other end of the chat.  One way that this can be implemented is to have JavaScript on your browser check every few seconds to see if there is a new message and display when there is and this is the only way that works with plain HTTP requests/responses and is called "polling" which is quite wasteful.  The actual WhatsApp website uses a completely different technique called WebSockets which is currently outside the scope of this book.</p>
+<p>The HTTP was small enough that the specification has remained relatively stable and even now after X years the version is still only 1.3 with the last two changes mostly being centered around performance changes.</p>
+<p>Generally we call the HTTP client a browser but in general a client is just any device which accesses a resource (a file) from a server using the HTTP protocol.  This could be a web browser such as Chrome or it could be an application on a mobile phone or some application on your desktop computer that is fetching remote information.</p>
+<h2 id="urls">URLs</h2>
+<p>All items on the web need to have a unique identifier so they can be requested by the client.  The name of this unique identifier is the URL (uniform resource locator) and it follows the form:</p>
+<pre><code>protocol://hostname:port/resource-path
+</code></pre>
+<p>The protocol in this course is generally either http or https but there are other possibilities such as ftp, sftp, ssh, etc.  You have likely seen sftp from your Web Tech I course where you accessed the "sit" server and had to type sftp://sit.cna-qatar.edu.qa.</p>
+<p>The hostname is the name of the server that you are trying to reach. Of course you cannot reach a hostname directly without a DNS translations and it is possible to put the IP address of the server as the hostname if there is no DNS.  In our course, we will start by using the IP address only until we cover the section on DNS at which point we could use the hostname instead.</p>
+<p>The port number is referring to the TCP/IP port that you learned in your networking course.  Port numbers are values between 1 and 65535.  Each service running on a server needs to be bound to one port number so that the operating system can route incoming packets to the correct application.  A very important rule here is that no two programs can use the same port number at the same time.  Although a web server can be configured to use any port, generally you configure your server to listen on port 80 for regular http traffic and port 443 to accept https traffic.</p>
+<p>The final part of the URL is the resource-path.  Each item (usually a file) on a web server will of course need to have a different file name and just like on a computer we can store files inside different folders.  So the resource-path could be something like '/webserverbook/chapter1.html' indicating that the file is chapter1.html and it is located in a folder called 'webserverbook'.</p>
+<h3 id="uri-vs-url">URI vs URL</h3>
+<p>The HTTP specification talks of something called a URI (uniform resource identifier).  The actual difference is that the URL refers to the entire web address including the protocol, server, port and path.  A URI on the other hand is a more general description of some sort of unique identifier. For example the bar code on the item at the supermarket is a URI that allows the point of sale system to find the description and price of an item so it can be printed on the receipt. In the HTTP specification the URI refers to the path within the server.  A URL is also a URI but there is no guarantee that a URI is actually a URL.</p>
+<p>In the Web Server Management course we can use the two terms interchangeably.</p>
+<h2 id="http-requests">HTTP Requests</h2>
+<p>In the Web Tech I course, you would have learned that an HTML page consists of a head and a body.  The HTTP protocol messages also contain a header and a body and a single blank line between the two sections.</p>
+<h3 id="header">Header</h3>
+<p>The request header starts with a "Request Line" indicating what method the client would like to perform on the resource followed by the URI for the resource and the version number of the HTTP protocol that will be used.</p>
+<p>For example we could have a request that starts with:</p>
+<pre><code>GET /webserverbook/chapter1.html HTTP/1.1
+</code></pre>
+<p>This indicates that the client would like to "GET" the file /webserverbook/chapter1.html using version 1.1 of the HTTP protocol specification.</p>
+<p>The word GET was covered in the Web Tech I course where you were introduced to forms. You would have see two method words called 'GET' and 'POST'.  Generally the word GET means that you are asking to retrieve from information from a server while POST was used when you wanted to modify some item on the server.</p>
+<p>Officially there is a huge list of methods such as: GET, POST, PUT, DELETE, PATCH, HEAD, and OPTIONS. Only the GET and POST can be used by traditional web forms, the other methods can be used by single page applications and other devices.  In our course we will only be looking at GET and POST and the other methods are actually quite similar.</p>
+<p>The URI is the file on the server that the client is trying to obtain.</p>
+<p>The protocol version must be something that the web server supports. The server server will respond with a response indicating which version they are speaking and you will probably discover that most web servers will speak version 1.1 of the protocol.  If you try to request and older version like 0.8, you will likely get a rejected message and if you try to request some non-existent version like 2.4 you will get back a response of 1.1.</p>
+<p>Note that the letters HTTP is the specification even if you are asking for a request using the https protocol. The https protocol is just HTTP over a TLS connection so it follows the same HTTP protocol specification once the connection is established.</p>
+<p>In addition to the request line, you must provide at least one option called 'Host'.  For example if we wanted to request the resource https://webit.cna-qatar.edu.qa/wsmbook/chapter1.html we would have the request:</p>
+<pre><code>GET /wsmbook/chapter1.html HTTP/1.1
+Host: webit.cna-qatar.edu.qa
+</code></pre>
+<p>The Host line provides the server the name of the host.  Although it seems silly to do this, web servers can be configured to support multiple websites from a single IP address.</p>
+<h3 id="keep-alive-connections">Keep Alive Connections</h3>
+<p>There is a common Header option that we will be using in this course which is the "Connection" string.  Typically in class you will see the instructor use the option</p>
+<pre><code>Connection: close
+</code></pre>
+<p>This directive tells the server that after handing back the request resource it should close the connection to the client.  We would like to use this when using the Manual Web Client but generally the option should be 'Connection: Keep-Alive'.</p>
+<p>Since HTTP uses TCP/IP as a transport mechanism, creating and tearing down a connection each time we ask for a single resource on a website is wasteful since we must do the TCP/IP handshake.  If you look at most interesting pages on the internet, you would find that usually around 10 files minimum will be loaded including things like fonts, images, JavaScript and CSS.  It doesn't make sense to close the connection after asking for each of these individual items.  Most browsers would use the Keep-Alive option.  Our manual web client uses the <em>Close</em> option since we are not asking for multiple files and if we leave the connection open, we cannot render the page until the timeout happens on the server.</p>
+<h3 id="other-header-options">Other Header Options</h3>
+<p>There are other Header options that we will discuss as we require them in the course for various items.</p>
+<h2 id="header-body-separator">Header Body Separator</h2>
+<p>A single blank line is used to separate the head and the body.  This blank line is not optional and if you leave it out, the server will wait for it to be sent until the server finally times out, which is usually after 30 seconds.</p>
+<h2 id="body-contents">Body Contents</h2>
+<p>The contents of the body can vary from message to message.  For example if we were uploading form data, then the parameters would be put here, if we were trying to upload a PDF document to a website then the body would contain the PDF file or at least a part of it.  Many requests however actually have no data at all.</p>
+<h2 id="http-responses">HTTP Responses</h2>
+<p>An HTTP response consists of a head and a body just like the request. The response of course is transmitted by the server as a response to a request. There is no such thing as a response which is spontaneously generated by a server.  </p>
+<p>The response header and body are separated by a single blank line just like the HTTP request.</p>
+<h2 id="response-header">Response Header</h2>
+<p>The first line in the header is called the <em>Status Line</em> which consists of the HTTP version, the status code and a description of the response.  For example we will often see a response such as:</p>
+<pre><code>HTTP/1.1 200 OK
+</code></pre>
+<p>This line indicates that the server is using the 1.1 of the HTTP protocol spec.  The response code is 200 and the word "OK" is human readable version of the 200 code. The code itself is the response so even a message like "HTTP/1.1 200 Bad Request" tells us that the request worked correctly.</p>
+<p>We will cover a number of the status codes in this course but there is no reason to cover all of them. We will focus on the ones that happen more frequently.</p>
+<p>Following the status line is a collection of response header fields. We will cover the important ones as we go through some of the requests.</p>
+<h2 id="response-body">Response Body</h2>
+<p>Most of the time the body of a response will be HTML but it could be other items.  For example if you download a Word document then we wouldn't send back HTML but instead it would be parts of the word document we need to send.  We can look at the 'Content-Type' header to determine the type of the body.</p>
+<h2 id="basic-requests-and-responses">Basic Requests and Responses</h2>
+<p>Rather than trying to cover all of the possible options about the request and responses used in HTTP, I think it would be helpful to consider scenarios and we will start with a very basic situation.</p>
+<p>Suppose that you already have a page loaded on a browser and you have a link to click on which is formed using the HTML code:</p>
+<pre><code>&lt;a href='http://server.domain.com/documents/details.html'&gt;
+</code></pre>
+<p>When you click on this link, you end up seeing what is on that page but in this section of the course, we want to know exactly what the browser and the server does.</p>
+<p>Clicking on a link would cause the browser to create an HTTP request with the following:</p>
+<pre><code>GET /documents/details.html HTTP/1.1
+Host: server.domain.com
+&lt;blank line&gt;
+</code></pre>
+<p>This message is sent using TCP/IP to port 80.  The browser would likely include other directives but this is enough to get the request processed by the server.</p>
+<p>The server would receive this request and try to locate the details.html file inside the documents folder in the DocumentRoot (we will see the DocumentRoot in the Apache section).  Let's suppose that the document does exist and the server has be configured to allow the request, the server would then create a response similar to the following:</p>
+<pre><code>HTTP/1.1 200 OK
+Date: 08 Apr 2023 17:30:34 GMT
+Server: Apache (Ubuntu)
+Content-Length: 2034
+Content-Type: text/html
+
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;Details Document&lt;/title&gt;
+</code></pre>
+<p>The response code of 200 is important as it tells the browser that the response does not contain an error or something else that it must act upon.  The date and server simply indicates the time the response was made and the type of server that served up the response; these are not actually required but generally they are always returned.</p>
+<p>The Content-Type and Content-Length indicates that there are 2043 bytes of HTML coming in the body of the message.  Once the body has been read by the browser it can now try to interpret the HTML tags to render the page.</p>
+<h2 id="uri-not-found">URI Not Found</h2>
+<p>A typical problem that we face on the internet is clicking on a link that seems to not exist. Sometimes this is because the person who made the HTML file set the wrong link path or else the link was working but somebody moved or erased the page that it referred to.</p>
+<p>You have likely see pages with a message like "404 The page was not there".  The number 404 is actually the status code for "not found".  If you tried to request a page that wasn't there you will likely get back an HTTP response like this:</p>
+<pre><code>HTTP/1.1 404 NOT FOUND
+Content-Length: 1432
+Content-Type: text/html
+
+&lt;html&gt;
+&lt;head&gt;
+&lt;title&gt;Page not found&lt;/title&gt;
+etc...
+</code></pre>
+<p>The 404 is actually the indication to the browser that the page was not found but the server will also typically send back from HTML in the body that could be displayed to the user. The HTML could contain an email address of somebody to contact but generally it just contains a link to the home page of the web server so that you can go back.  The 404 code is actually really important, the Google search engine will pick up on the 404 errors and will email the site administrator to let them know that there are links that could not be followed.</p>
+<h2 id="redirection">Redirection</h2>
+<p>You might have noticed that sometimes you will see a link on a website with a certain URL but when you click on it, you end up at another URL instead.  This is called a redirect and is used for doing things like sending a person from http to https or to a new domain if the company wanted to change from say .com to .com.qa.  If you want to try this, type in http://sit.cna-qatar.edu.qa, you will find that you will end up on the https version of the site instead.  This is because the server has been configured to redirect requests to the secure version of the site.</p>
+<p>The two codes used in server-side redirection are 301 and 302.  We'll cover these in a few minutes but first let's look at a typical response:</p>
+<pre><code>HTTP/1.1 301 Moved Permanently
+Date: 08 Apr 2023 13:23:11 GMT
+Server: Apache (Ubuntu)
+Location: http://www.google.com
+Content-Type: text/html
+Content-Length: 4323
+</code></pre>
+<p>The code of 301 is an indication that the browser should not show the HTML (even if it is included in the response) but instead should immediately go do a different URL. The URL is found in the header Location.  In this case there is an indication that the browser should go to the URL http://www.google.com. The HTML is provided just in case the browser could not actually go to the next URL but all normal browsers just go automatically.</p>
+<h2 id="permanent-vs-temporary-redirection">Permanent vs Temporary Redirection</h2>
+<p>The 301 code shown above is a permanent redirection. The code 302 is a temporary redirection and the description is typically the word "Found".  What is the difference?  Clearly the temporary redirection is just temporary while the permanent means for all time.</p>
+<p>So why have permanent and temporary redirection?  Again we need to think about this from the search engine's point of view like the google spider.  The Google spider is a program that visits every website in the world that it knows about and builds up a huge database about which key words exist on each page.  When a website manager wants to move a document from one page to another, this disrupts the google spider.  The administrator has the option of flagging old pages as being redirected and can pick either permanent or temporary.  If the redirection is temporary, the google search engine database would not bother recording anything because it is just a temporary move.  If the administrator configures the page as being moved <em>permanently</em> then the Google spider will erase the old entry from its database and record the new one.</p>
+<h2 id="relative-and-absolute-paths">Relative and Absolute Paths</h2>
+<p>The path that is returned in the Location header can be a relative URL, an absolute URL within the same server or even an absolute path to a completely different server using a completely different protocol.</p>
+<p>For example lets suppose that you tried to access the resource http://www.nothing.com/webcourse/details.html and got back a 302 with:
+* <code>Location: other.html</code>  This is a relative path indicating to request the URI /webcourse/other.html file from the same server.
+* <code>Location: /other.html</code> This is an absolute file path but on the same server. The URI in this case for the next request would be /other.html
+* <code>Location: https://www.other.com/other.html</code> This is an absolute path indicating that the request is for /other.html on the server www.other.com using the protocol https.</p>
+<h2 id="server-side-vs-client-side">Server Side vs Client Side</h2>
+<p>There is a clever alternative for doing redirection. Perhaps in the Web Tech I course, you might have found this one. If you include the following line in a web page:</p>
+<pre><code>&lt;meta  http-equiv=&quot;refresh&quot; content=&quot;5; url=http://www.nothing.com&quot;&gt;
+</code></pre>
+<p>Your page would be shown for 5 seconds and then the browser would be sent to www.nothing.com.  The server actually doesn't know anything about this type of redirection and would send back a "200 OK" message.  This is called a client-side redirect because the server isn't actually aware of the redirection.</p>
+<h2 id="language-support">Language Support</h2>
+<p>A very underutilized feature of HTTP by most websites is the ability to provide a <em>preferred language</em> that you would like to see the pages in.  For example, the MoI website does a good job at showing both English and Arabic and it allows for people to easily switch between the two but it would be really cool if they could predict in advance what language the user would prefer to see.</p>
+<p>Most web browsers allow you to set a preferred language and this changes some fields in the HTTP request.  The server can use the request language string to make decisions about which language to send back.</p>
+<p>Consider the following simple request with the addition of the 'Accept-Language' directive:</p>
+<pre><code>GET /demo/language/main.html HTTP/1.1
+Host: sit.cna-qatar.edu.qa
+Accept-Language: fr
+</code></pre>
+<p>The code "fr" is the 2 letter ISO language code for French. Therefore this HTTP request is trying to access a resource called "main.html" in the "/demo/language" folder and it is asking if the server can hand back the page using the French language.</p>
+<p>If non-standard languages are supported for a resource, you will get a response with a 'Content-Language' response such as:</p>
+<pre><code>HTTP/1.1 200 OK
+Content-Length: 97
+Content-Type: text/html
+Content-Language: fr
+
+&lt;div&gt;some text in french that is 97 characters long&lt;/div&gt;
+</code></pre>
+<p>The purpose of the Content-Language directive is to indicate which language the server actually responded with.  Just because you would like to get a page in French doesn't mean that the server is capable of actually giving it back!  </p>
+<p>The Accept-Language command is actually very flexible and can support multiple languages by using a string like</p>
+<pre><code>Accept-Language: en, fr;q=0.5, ar:q=0.2
+</code></pre>
+<p>This string suggests that we would prefer English and are good at it. However if the page cannot be provided in English then we can speak French and Arabic but we would prefer French over Arabic.  In this course we do not have to worry about multiple language requests.</p>
+<p>Supporting multiple languages on the server is actually very easy.  If you were trying to support English and French on the main.html file mentioned above you just need to enable the languages and then create files called main.html.en and main.html.fr.</p>
+<h2 id="user-agent-string">User Agent String</h2>
+<p>The "User-Agent" header can be used to inform the web server which browser has made the request.  Although it is entirely voluntary, most browsers include such a string for each request.</p>
+<p>The common format of this is:</p>
+<pre><code>User-Agent: Mozilla/5.0 (&lt;system-information&gt;) &lt;platform&gt; (&lt;platform-details&gt;) &lt;extensions&gt;
+</code></pre>
+<p>A couple of examples are:</p>
+<pre><code>Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:47.0) Gecko/20100101 Firefox/47.0
+Mozilla/5.0 (Macintosh; Intel Mac OS X x.y; rv:42.0) Gecko/20100101 Firefox/42.0
+Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/51.0.2704.103 Safari/537.36
+</code></pre>
+<p>These strings are a bit tricky but the first one is Firefox v47 running on Windows. The second string is Firefox v42 on MacOs and the final string appears to some strange Chrome/Safari hybrid but it is really Chrome 51 running on Linux.</p>
+<p>Our ManualWeb client doesn't send any User-Agent string by default but some of the exercises that I ask you do, you are requested to provide a User Agent string of the form "mwc/60061234".  The mwc stands for manual web client and the ID of course is your student number.  I am slowly converting the website to detect when students have finished exercises so that I can provide some automatic grading.</p>
+<h2 id="site-names">Site Names</h2>
+<p>We have been using the "Host" directive for all of our requests and now it is time to talk about what it actually is used for.</p>
+<p>People who work in non-it related industries such as dentists and car repair certainly want to have a website so that potential customers can find them. These types of companies usually do no employ IT staff because they are expensive and they really are not in the business of running web sites.  Often these companies will use what is called "Shared Hosting" where a single server runs many websites at the same time.  The benefit is that by sharing the server the cost can be significantly reduced.</p>
+<p>When a request comes into a web server that is hosting multiple websites, the server must look at the Host line to make a decision about which set of files to return.</p>
+<p>Consider the following requests:</p>
+<pre><code>GET / HTTP/1.1
+Host: qatardental.net
+</code></pre>
+<p>and </p>
+<pre><code>GET / HTTP/1.1
+Host: honeymaplegrove.com
+</code></pre>
+<p>When you type the URL into a web browser these two requests both get sent to the same IP address (92.53.241.41 ... at least that what it was the day that I wrote this paragraph).  There were actually 100 different hosts on the same IP address and the server looks at each request to decide which site to send back.</p>
+<p>In case you are wondering, yes, putting 100 websites on a single server is going to make it slow for everybody sharing the server.  Generally websites that go onto shared hosting sites are for very small companies with minimal budget and other than providing just a list of services that they provide, the website probably doesn't actually get used for anything like like high volume shopping.  A website such as amazon.com is most likely on a server by itself or even more likely is spread across a lot of servers to handle the large amount of traffic that is expected.</p>
+<h2 id="sending-data-to-the-server">Sending Data to the Server</h2>
+<p>So far we have only talked about how to get information from the server to the client using HTTP.  Now we must consider how data is transferred from the client to the server.</p>
+<p>In the Web Tech I course, you should have learned how to create HTML forms that allow the user to type in information and then click a submit button. You are also familiar with two different actions called 'POST' and 'GET'.</p>
+<p>Let's look at two forms and what happens at the HTTP request level when the user clicks on the submit button.</p>
+<pre><code>&lt;form action='dosomething' method='get'&gt;
+   User: &lt;input name='user'&gt;
+   Phone: &lt;input name='phone'&gt;
+   Other: &lt;input id='other'&gt;
+&lt;input type='submit'&gt;
+</code></pre>
+<p>This form contains a total of 4 inputs but the input that we labelled 'Other' is not actually part of the form because that input does not have a name attribute.</p>
+<p>When you click on the submit button the user and the phone number will be transmitted to the server using the GET method.  In the GET method, the parameters are included as part of the URI.</p>
+<pre><code>GET /dosomething?user=hello&amp;phone=1232 HTTP/1.1
+Host: somehost.com
+&lt;blank line&gt;
+</code></pre>
+<p>You can see the two parameters appearing in the URI just after a ? symbol.  The parameters are name=value pairs with the &amp; symbol separating them.  You can actually see these parameters appearing in the browser's address bar.  To see such a site in action, go to google.com and search for something then look at the address bar to see the parameters.</p>
+<p>If we where to modify the form to use a "post" method instead the HTTP request looks considerably different.</p>
+<pre><code>&lt;form action='dosomething' method='post'&gt;
+   User: &lt;input name='user'&gt;
+   Phone: &lt;input name='phone'&gt;
+   Other: &lt;input id='other'&gt;
+&lt;input type='submit'&gt;
+</code></pre>
+<p>In this case the same comment about the inputs holds true and there are only two inputs which are user and phone.  The data however gets to travel along in the body of the message which requires that we set the Content-Type and the Content-Length fields.  Let's see how the request would be generated by the browser first and then talk about the new fields:</p>
+<pre><code>POST /dosomething HTTP/1.1
+Host: someserver.com
+Content-Length: 21
+Content-Type: application/x-www-form-urlencoded
+
+user=hello&amp;phone=1232
+</code></pre>
+<p>The parameters appear after the blank line which means that they are being transmitted in the body of the HTTP request.  The Content-Type has been set to indicate that the data in the body is using url encoded form parameters (the name=value pairs separated by &amp;).  The Content-Length has to contain exactly the number of bytes in the response. If you set the content length to be too short, the server will ignore the rest of the message and if you set it too long, you will get a timeout because you told the server to expect more bytes than you actually end up sending.</p>
+<p>There are many types of data that could be sent. The HTML form type is always the application/x-www-form-urlencoded but we could easily upload pdf files, word documents, json data, etc.  We will see the transfer of json data in a later section in this chapter.</p>
+<p>The visible difference between the GET and POST methods is that in POST you do not actually see the parameters in the address bar but there are other troubles that we will not discuss in this course because they are more about web page design rather than HTTP protocol.</p>
+<h3 id="encoding-parameters">Encoding Parameters</h3>
+<p>Imagine that the user was given the form:</p>
+<pre><code>&lt;form action='dosomething' method='post'&gt;
+   User: &lt;input name='user'&gt;
+   Phone: &lt;input name='phone'&gt;
+   Other: &lt;input id='other'&gt;
+&lt;input type='submit'&gt;
+</code></pre>
+<p>If the user entered "briggs &amp; stratton" for the name, "x=123" for the phone number, lets think about what the body would look like.</p>
+<pre><code>name=briggs &amp; stratton&amp;phone=x=123
+</code></pre>
+<p>You can see from this string that the server will probably mistake the first &amp; as the separator for the name.  To overcome this problem we need to learn about percent encoding. Let's apply percent encoding first and then explain what it means.  The browser would actually send the following</p>
+<pre><code>name=briggs%20%26%20stratton&amp;phone=x%3D123
+</code></pre>
+<p>Notice that this new string is of the form "name=value" and we have the &amp; in the middle separating the parameters.  The "special characters" such as the spacees, the ampersand and the equal sign have been converted into "percent encoded symbols".  Percent encoding is very simple, when you see a % symbol you then write the ASCII value (in hexadecimal) as the next two digits.  For example the &amp; symbol is 26 in hexadecimal.  When we encode parameters in either the URL (GET parameters) or the body (POST parameters) we should encode anything that is special.  Watch out that the + symbol is allowed to be used to represent spaces!</p>
+<h2 id="website-authentication">Website Authentication</h2>
+<p>Many websites would like to have the ability to allow only certain people access to certain parts of a website.  For example in D2L we would like the instructor to be able to see the grades of all students but a student should only be able to see their own grades.  This is done through a process that we describe as "Authentication".</p>
+<p>There are many ways that websites can implement authentication and we consider 3 of these in our course:  basic authentication, cookie based sessions, and web tokens.</p>
+<h2 id="basic-authentication">Basic Authentication</h2>
+<p>Suppose you click on some link and get back a response like this:</p>
+<pre><code>HTTP/1.1 404 Unauthorized
+WWW-Authenticate: Basic realm=&quot;INFT3203 Test Answers&quot;
+Content-Type: text/html
+Content-Length: 400
+
+&lt;p&gt;You do not have permission to view this site&lt;/p&gt;
+</code></pre>
+<p>This 404 code is an indication to the browser that you simply do not have the permission to view the page.  The message in the body is just for convenience and this may or may not actually be shown in the browser.  The browser will generally pop up a small dialog box asking for a username and password.  Once the user enters the details the browser will try again but this time using an Authorization field in the header.</p>
+<p>Suppose that for this particular resource, the username is 'power' and the password is 'supply'. The browser would combine the username password into a string of the form 'power:supply' and then compute the Base64 encoded version of this string.  Then the following message would be sent to the server:</p>
+<pre><code>GET /somelink HTTP/1.1
+Host: somehost.com
+Authorization: Basic cG93ZXI6c3VwcGx5
+&lt;blank line&gt;
+</code></pre>
+<p>The server would then respond with the page contents as normal.</p>
+<p>The browser would remember this username:password combination for each time it tried to access any resource in the same "realm" until the browser was closed.</p>
+<p>Basic authentication is really just... basic.  The server cannot do anything interesting like ask the user to login again because the user left the browser idle for many days.  Also the browser must send the username/password combination each time.  The base64 encoding doesn't do anything in terms of security other than to make it difficult for somebody to shoulder surf and notice your password. There is an assumption that if you are going to send a username/password, you should be doing this over HTTPS.  Despite its limitations, it is a convenient way to protect what is going to be a public website before you are ready to release it.</p>
+<h2 id="http-sessions">HTTP Sessions</h2>
+<p>The HTTP protocol is itself a stateless protocol. This means that each request/response is completely independent of all other request/responses; the server doesn't see a request and know that it came from a server that it has already seen or if it was a completely new request. </p>
+<p>Let's take a bank account as an example, specifically the "Hijack Bank" that I created for the demonstration of security concepts.</p>
+<p>The action takes place starting on the login.php page as shown here:</p>
+<p><img alt="" src="../ch1images/hijack_login.png" /></p>
+<p>The HTML code behind the page is a very simple form:</p>
+<pre><code>&lt;form method=&quot;post&quot;&gt;
+   &lt;div class=&quot;form-group&quot;&gt;
+      &lt;label for=&quot;username&quot;&gt;User Name&lt;/label&gt;
+      &lt;input id='username' type=&quot;text&quot; class=&quot;form-control&quot; placeholder=&quot;User Name&quot; name=&quot;uname&quot;&gt;
+   &lt;/div&gt;
+   &lt;div class=&quot;form-group&quot;&gt;
+      &lt;label for=&quot;password&quot;&gt;Password&lt;/label&gt;
+      &lt;input id='password' type=&quot;password&quot; class=&quot;form-control&quot; placeholder=&quot;Password&quot; name=&quot;pword&quot;&gt;
+   &lt;/div&gt;
+   &lt;input type=&quot;hidden&quot; name=&quot;login&quot; value=&quot;Login&quot;&gt;
+   &lt;button type=&quot;submit&quot; class=&quot;btn btn-black&quot;&gt;Login&lt;/button&gt;
+&lt;/form&gt;
+</code></pre>
+<p>We know that when the user types in a valid password we end up on the page 'account.php' but what we see there depends on the username that was entered and if we were to just try and visit the page we end up back at the login.</p>
+<p>If we were to use the manual web client to try and access the account.php page directly we would end up with a response like this:</p>
+<pre><code>HTTP/1.1 302 Found
+Date: Thu, 13 Apr 2023 12:55:03 GMT
+Server: Apache/2.4.41 (Ubuntu)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: login.php
+Content-Length: 24
+Content-Type: text/html; charset=UTF-8
+Set-Cookie: PHPSESSID=c8drclfp8u12avjstc46u5jqiv; path=/
+Connection: close
+
+You need to be logged in
+</code></pre>
+<p>This clearly indicates that the server doesn't recognize us at all and this is why we are being sent to the login.php file.  The message 'You need to be logged in' actually never gets shown to the user since the 302 redirect immediately sends the browser to the login page.</p>
+<p>The redirect response actually does give us a very small hint about how the browser deals with this type of problem. You will notice that the response contained a cookie called PHPSESSID.  This cookie is called the session cookie and each user that visits the site gets a unique session number that they can use to identify themselves.</p>
+<p>If we go back and investigate the login process using just the manual web client we realize that we need to send a username, a pword, and a login parameter to the server in order to actually log in.  One username/password pair on the Hijack Bank is 953671/JZ89.  Let's try sending a proper login form completion to see what we get as the response:</p>
+<pre><code>POST /inft3203_web/hijackbank/login.php HTTP/1.1
+Host: sit.cna-qatar.edu.qa
+Connection: close
+Content-Type: application/x-www-form-urlencoded
+Content-Length: 35
+
+uname=953671&amp;pword=JZ89&amp;login=Login
+</code></pre>
+<p>Before sending lets cover a couple of items.  The destination URI was selected as the login.php file.  How did I know this?  If you look at the form, you will see that there was no URL provided; if nothing is provided then the form will always send to the same URL.  The names of the inputs are uname, pword and login.  The login input was a submit so it shows as a button, the value was given and I used this on the server to determine if somebody is trying to submit a username/password or if they are just trying to see the login form.  If you make any mistakes, you just get back a 200 OK message and the form is shown again but there will be an extra phrase "Invalid Login".</p>
+<p>Once we submit the form and the username/password combination is accepted we will now see a response similar to this:</p>
+<pre><code>HTTP/1.1 302 Found
+Date: Thu, 13 Apr 2023 13:01:59 GMT
+Server: Apache/2.4.41 (Ubuntu)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: loginredirect.php
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+Set-Cookie: PHPSESSID=dmvdst4b4fgobuvh3fvivgkprc; path=/
+Connection: close
+</code></pre>
+<p>The redirect tells us that we should visit the loginredirect.php page.  The other important information here is the header 'Set-Cookie' which is requesting that we now send a PHPSESSID cookie to all pages on this particular server.  This cookie is an identifier for our browser and the server will remember that the person who holds this cookie is the person who owns the account 953671.</p>
+<p>We follow the redirection with the cookie value:</p>
+<pre><code>HTTP/1.1 302 Found
+Date: Thu, 13 Apr 2023 13:07:43 GMT
+Server: Apache/2.4.41 (Ubuntu)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: account.php
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+Connection: close
+</code></pre>
+<p>Great, another redirect!  It is different this time because it is telling the browser to now go to the account.php page.  Why a second redirect? It has to do with the way that the application was written.  There are two types of user accounts on this bank application, normal account users and bank administrators (I use the administrator account for a security course demonstration) and the loginredirect.php program looks to see what type of user just logged in and sends the user to the correct page. It was possible for me to write all of this into the login.php page but it seemed cleaner to put this in a separate file.</p>
+<p>Let's head off to the new URL again:</p>
+<pre><code>GET /inft3203_web/hijackbank/account.php HTTP/1.1
+Host: sit.cna-qatar.edu.qa
+Connection: close
+Cookie: PHPSESSID=dmvdst4b4fgobuvh3fvivgkprc
+</code></pre>
+<p>This time we will get back a 200 OK message with the information about the bank account.  I have not listed the details here because the HTML is somewhat large and there isn't anything interesting from the HTTP point of view.</p>
+<p>The cookie of course is the unique identifier but notice that it is just a single value without any meaning. The name of the user is not part of the cookie, it is just an identifier to let the server know we are a certain browser.  The cookie is used by the server.  Each time that a request comes to the server, the server will look to see if there is a cookie set.  If not, then the login page is shown.  If the cookie is set, then it looks in a small <em>database</em> on the server to figure out who this person is and then shows the correct information. In otherwords sessions are implemented using a cookie PLUS some information on the server.</p>
+<p>If for some reason, a hacker was able to get ahold of the cookie value, they could actually become the user who is logged in. This technique is called <em>session hijiacking</em> which of course is where the name of the bank website comes from.</p>
+<p>When the user logs out, the server just erases the information on the server side.  Even if the browser comes back with the same cookie again later, the page would not be loaded because there was no session associated with that cookie.</p>
+<h2 id="cookies">Cookies</h2>
+<p>Although we have seen an application of cookies now, we should include a few more comments about them so that you understand various security issues around cookies.</p>
+<p>Consider the "Set-Cookie" item in the following response:</p>
+<pre><code>HTTP/1.1 200 OK
+Date: Sat, 17 Jun 2023 10:46:25 GMT
+Server: Apache/2.4.52 (Ubuntu)
+Set-Cookie: mycookie=somevalue; expires=Sat, 17-Jun-2023 10:48:25 GMT; Max-Age=120; path=/files
+Vary: Accept-Encoding
+Connection: close
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=UTF-8
+</code></pre>
+<p>There is only a single cookie here which is called 'mycookie' with the value of 'somevalue'.  The expires is not a cookie but rather the time at which the cookie expires.  If the browser visits the website again after the expiry date on the cookie, the browser will not send the cookie value.  Note that the browser does not include the expiry date when sending cookies, the browser either sends the cookie or it doesn't.</p>
+<p>How long does a cookie last?  If a cookie has an expiry date on it then the cookie will remain in the browser until that time even if the browser is closed.  If there is no expiry date then the cookie is said to have a "session" lifetime which means that when you close the browser and open it again the cookie will have vanished.</p>
+<p>You will notice that the cookie example above also has as "path" value.  The path value is used to indicate to the browser which folders the cookie should be sent.  For example in the above cookie if the browser tried to request the URI /data/information.php, the cookie would not be sent even if there cookie was still valid but if the browser requested the URI /file/list.html, the cookie would be sent providing that it was not expired.</p>
+<p>Another property that we will look at is the domain property such as in:</p>
+<pre><code>Set-Cookie: mycookie=somevalue; domain=domain.com
+</code></pre>
+<p>Normally when a cookie is transmitted to the browser, the cookie will only be sent when you revisit the same server.  However it is possible to specify the "domain" of a cookie so that the cookie is sent to all machines in the same domain.  For example in the example here, the domain is called "domain.com" which means that the same cookie would be sent if you visited www.domain.com or ftp.domain.com.  The idea is convenience.  For example supposed you logged into d2l.udst.edu.qa and the cookie came back with a domain of "udst.edu.qa"; it would possible to allow you to visit campus.udst.edu.qa without having to log in. This feature is not used a lot but very helpful in a corporate environment and usually goes by the name of "single-sign-on".</p>
+<p>There are also two more properties that could be included in the Set-Cookie response.  Let's consider this one:</p>
+<pre><code>Set-Cookie: mycookie=somevalue; secure; HttpOnly
+</code></pre>
+<p>This time the additional properties on the cookie are "secure" and "HttpOnly".  The secure flag indicates to the browser that the cookie should only be sent to the server when using https. If the browser receives the cookie it will save the cookie but if the browser tries to visit the server using http, the cookie will not be sent. The final property is the HttpOnly option. This indicates that the browser should ensure that JavaScript cannot get access to the cookie; this is helpful to prevent certain types of cyber attacks where a JavaScript program could read the cookie and send it's value to another server.</p>
+<h2 id="json-web-tokens">JSON Web Tokens</h2>
+<p>Cookie based sessions are heavily used on the internet and even things like D2L use cookie based sessions.  A technique that is used to help deal with sites with high volumes of data is called load balancing where each request gets routed to a different server so help split the work into multiple servers (more on that in the performance section of this course).</p>
+<p>A problem with load balancing immediately appears when you start to deal with cookie based sessions.  Remember that a cookie is just an identifier for a session but it doesn't contain information such as who you are or what type of privilege you have.  When you generate a cookie based session on one computer, that session lives on that one computer and the other load balancing computers do not know anything about the session.  What was needed was a way for the identifier to contain this information but in a way that the end user could not "fake it".</p>
+<p>Let's look at the potential hacking.  Suppose that instead of the session id we send back a response like this:</p>
+<pre><code>HTTP/1.1 302 Found
+Date: Thu, 13 Apr 2023 13:01:59 GMT
+Server: Apache/2.4.41 (Ubuntu)
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Location: loginredirect.php
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+Set-Cookie: username=953671;type=user; path=/
+Connection: close
+</code></pre>
+<p>Now when requests come in, the server could look at the username and type (could be user or administrator) then the server doesn't need to figure out who the user is. The problem is that the client can change cookie values to whatever they want!</p>
+<p>A technique was needed so that we could send back this information but somehow make sure that the information could not be tampered with by the browser.</p>
+<p>I have a small demonstration (it is not complete yet) using a mechanism called JSON web tokens.  We will look at the mechanics of this here and will save the discussion of the security aspects until the web security section of the course.</p>
+<p>Lets look at the "jwt_bank" login page:</p>
+<pre><code>&lt;label for='username'&gt;Username:&lt;/label&gt;&lt;input type='text' id='username'&gt;&lt;br&gt;
+    &lt;label for='password'&gt;Password:&lt;/label&gt;&lt;input type='text' id='password'&gt;&lt;br&gt;
+    &lt;button onclick='checkLogin()'&gt;Login&lt;/button&gt;&lt;br&gt;
+</code></pre>
+<p>This page is of course completely different but I could have done it using a form. This time I created 2 inputs (username and password) and I included a Login button that calls some JavaScript to run the processing.</p>
+<p>The JavaScript is mostly out of scope for this course but we still look at it because it is important:</p>
+<pre><code>function checkLogin() {
+    let uname = $(&quot;#username&quot;).val();
+    let password = $(&quot;#password&quot;).val();
+
+    let loginCredentials = {
+        username: uname,
+        password: password
+    }
+    console.log(loginCredentials);
+    $.ajax({
+        url: &quot;api/login&quot;,
+        data: JSON.stringify(loginCredentials),
+        method: 'post',
+        contentType: 'application/json',
+        success: function(res) {
+            activeToken = res
+            showBalance()
+        },
+        error: function() {
+            $(&quot;#error-message&quot;).show();
+        }
+    })
+}
+</code></pre>
+<p>The checkLogin() function packages up the username and password into a JSON object.  The program then uses a technique called AJAX (asynchronous Javascript and XML) to send the data to the server.  Notice the 'contentType' line!  This time we are using application/json as the type rather than the url-encoded parameters and the data is sent using JSON format.</p>
+<p>The request in the browser that gets sent to the server looks like this:</p>
+<pre><code>POST /inft3203_web/jwt_bank/api/login HTTP/1.1
+Host: sit.cna-qatar.edu.qa
+Connection: close
+Content-Type: application/json
+Content-Length: 39
+
+{&quot;username&quot;:&quot;953671&quot;,&quot;password&quot;:&quot;JZ89&quot;}
+</code></pre>
+<p>The body of the message is JSON format which you should be familiar with from your database course where MongoDB was covered.</p>
+<p>The result of sending this message is quite unusual:</p>
+<pre><code>HTTP/1.1 200 OK
+Date: Thu, 13 Apr 2023 13:31:48 GMT
+Server: Apache/2.4.41 (Ubuntu)
+X-Powered-By: Express
+Content-Type: text/html; charset=utf-8
+Content-Length: 155
+ETag: W/&quot;9b-9ex2MQs+XPQTF4Bv+Hg9acSdeho&quot;
+Connection: close
+
+eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1c2VybmFtZSI6Ijk1MzY3MSIsImlhdCI6MTY4MTM5MjcwOCwiZXhwIjoxNjgxMzkzMDA4fQ.FYDCKb87fIWn-DaSrRGH0O48i4xxhHr7KSn0EIc9ZUk
+</code></pre>
+<p>The header has nothing interesting in it except for the X-Powered-By which contains the word Express.  This is because I used NodeJS express package as the back end server but it could have easily been PHP.  the interesting thing is the body of the message which we will refer to as the token.  The body contains the name of the user, a time when the token was generated and the time at which the token expires.</p>
+<p>We can pass in the token using the manual web client:</p>
+<pre><code>GET /inft3203_web/jwt_bank/api/balance HTTP/1.1
+Host: sit.cna-qatar.edu.qa
+Connection: close
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR...(truncated)
+</code></pre>
+<p>The token goes as the Authorization line that we have seen before.  When the request hits the server, the server looks at the token and extracts the account number so the correct information could be returned about that user.  If the client tries to modify the token, say to pretend to be somebody else, the server would actually detect this and refuse the request.  How the server verifies the token contents will be covered in the security part of the course.</p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": [], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
+    
+    
+      <script src="../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
